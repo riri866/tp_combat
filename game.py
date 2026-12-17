@@ -53,7 +53,6 @@ def creer_equipe(db):
 	persos_db = recuperer_persos_db(db)
 	equipe = []
 	while not est_equipe_complete(equipe):
-		# afficher_equipe(equipe)
 		persos_dispo = creer_liste_persos_dispo(persos_db, equipe)
 		choix = get_perso_choice(persos_dispo)
 		equipe.append(persos_dispo[choix - 1])
@@ -152,6 +151,38 @@ def lancer_combat_a_mort(db, joueur, equipe):
 			joueur.actual_wave += 1
 	return joueur.actual_wave
 
+# drop après avoir gagnée la vague
+
+# gestion drop
+#	si drop
+#		calculer_drop
+#		generer_objet
+#		recuperer_perso_equipable (pas d'items de ce type equipé)
+#		si perso invalide
+#			afficher message "un item est deja equipée"
+#		sinon
+#			equiper item
+#	
+#	calculer_drop
+#		augmente avec le nombre de vagues gagnées max 80%
+#
+#	generer_objet
+#		choix aléatoire item:
+#			arme att +10
+#			casque defense +2
+#			plastron defense +10
+#			jambière +5
+#			bottes +2
+#
+#	recuperer_perso_equipable
+#		pour chaque perso de l'équipe
+#			si peut_equiper
+#				ajouter à la liste
+#		return
+#	
+#	peut_equiper
+#		perso en vie
+#		perso n'a pas d'item de ce type equipé
 
 def enregistrer_score(db, score):
 	db.scores.insert_one(score)
@@ -190,12 +221,8 @@ def afficher_scores(scores):
 		print(f"{score['pseudo']} : {score['waves']}")
 	sleep(5)
 
-
-
 def afficher_leaderboard_joueur(db, player):
 	scores_db = get_score_db(db)
 	scores_db.append(player)
 	scores = get_top_scores(scores_db)
 	afficher_scores(scores)
-
-
