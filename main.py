@@ -9,6 +9,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.columns import Columns
 from rich.align import Align
+from personnage import DIEUX_GREC, TITAN
 
 
 TEAM_SIZE = 3
@@ -45,7 +46,7 @@ class Joueur:
 		self.actual_wave = 0
 
 	def to_db_score(self):
-		return {"player_name": self.name, "waves": self.waves}
+		return {"pseudo": self.name, "score": self.waves}
 
 
 def afficher_score(joueur):
@@ -76,7 +77,7 @@ def est_nom_valide(nom, db):
 
 
 def est_nom_unique(nom, db):
-	if db["scores"].find_one({"player_name": nom}):
+	if db["scores"].find_one({"pseudo": nom}):
 		return False
 	return True
 
@@ -120,11 +121,11 @@ def est_equipe_complete(equipe):
 
 
 def recuperer_persos_db(db):
-	return list(db["characters"].find())
+	return list(db["DIEUX_GREC"].find())
 
 
 def create_perso_message(perso):
-	return f"{perso['name']} - ATK : {perso['attack']} - HP : {perso['hp']} - DEF : {perso['defense']}"
+	return f"{perso['nom']} - ATK : {perso['attaque']} - HP : {perso['pv']} - DEF : {perso['defense']}"
 
 
 def create_persos_message(persos):
@@ -140,11 +141,11 @@ def get_perso_choice(persos):
 
 
 def recuperer_monstres_db(db):
-	return list(db["monsters"].find())
+	return list(db["TITAN"].find())
 
 
 def est_entite_en_vie(entite):
-	return entite["hp"] > 0
+	return entite["pv"] > 0
 
 
 def est_equipe_en_vie(equipe):
@@ -198,9 +199,9 @@ def choose_target_in_team(equipe):
 
 
 def infliger_degats(atk, defn):
-	degats = max(atk["attack"] - defn["defense"], 1)
-	defn["hp"] = max(defn["hp"] - degats, 0)
-	return f"{atk['name']} inflige {degats} degats a {defn['name']}"
+	degats = max(atk["attaque"] - defn["defense"], 1)
+	defn["pv"] = max(defn["pv"] - degats, 0)
+	return f"{atk['nom']} inflige {degats} degats a {defn['nom']}"
 
 
 def copy_entity(entite):
@@ -250,7 +251,7 @@ def creer_titre_tour(player):
 
 
 def creer_text_equipe(equipe):
-	return "\n".join([f"{membre['name']} - HP: {membre['hp']}" for membre in equipe])
+	return "\n".join([f"{membre['nom']} - HP: {membre['pv']}" for membre in equipe])
 
 
 def creer_team_panel(equipe):
@@ -261,7 +262,7 @@ def creer_team_panel(equipe):
 
 
 def creer_text_monstre(monstre):
-	return f"{monstre['name']} - HP: {monstre['hp']}"
+	return f"{monstre['nom']} - HP: {monstre['pv']}"
 
 
 def creer_monstre_panel(monstre):
@@ -356,6 +357,7 @@ def get_valid_choice(message, options, error_message):
 	choice = inquirer.select(
 		message=message,
 		choices=options,
+		max_height=15,
 	).execute()
 	return options.index(choice) + 1
 
@@ -383,7 +385,7 @@ client = pymongo.MongoClient(os.getenv("MONGO_URL"))
 
 
 def connect_db():
-	db = client["game_db"]
+	db = client["tp_combat"]
 	return db
 
 
@@ -427,7 +429,7 @@ def get_sorted_scores(list_scores):
 
 def afficher_scores(scores):
 	for score in scores:
-		print(f"{score['player_name']} : {score['waves']}")
+		print(f"{score['pseudo']} : {score['waves']}")
 	sleep(0.5)
 
 
