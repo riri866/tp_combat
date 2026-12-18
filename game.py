@@ -151,13 +151,21 @@ def lancer_combat_a_mort(db, joueur, equipe):
 			joueur.actual_wave += 1
 	return joueur.actual_wave
 
-# vague_gagnée
-#	le TITAN est mort
+# sauvergarde_partie (3 max)
+#	si victoire
+#		mettre_pause (menu pause)
+# 	menu_pause
+# 		après chaque vague gagnée afficher_choix
 
-# drop après avoir gagnée la vague
+# charger_sauvegarde
+#	si joueur choisie charger_sauvgarde
+#		afficher les sauvergarde enregistrer
+#		prendre une partie qui est dans COLLECTION_SAVE
+#	sinon revenir au menu
 
 # gestion_drop
-#	si vague_gagnée
+#	si vitoire
+#		menu drop
 #		calculer_drop
 #		generer_objet
 #		recuperer_perso_equipable (pas d'items de ce type equipé)
@@ -195,20 +203,13 @@ def lancer_combat_a_mort(db, joueur, equipe):
 #		perso en vie
 #		perso n'a pas d'item de ce type equipé
 
-
-
-# sauvergarde_partie (3 max)
-#	si vague_gagné
-#		mettre_pause (menu pause)
-# 	
-# 	mettre_pause
-# 		après chaque vague gagnée afficher_choix
-#	
-#	afficher_choix
-#		1. sauvegarder partie
-#		2. continuer
-#		3. quitter
-
+#	difficulté_vague
+#		si toute les 10 vagues
+#			augmenter_stats_TITAN
+#		sinon garder stats de la BDD
+#		
+#	augmenter_stats_TITAN
+#	    augmenter attaque et defense de 10%
 
 def enregistrer_score(db, score):
 	db.scores.insert_one(score)

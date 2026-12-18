@@ -98,3 +98,16 @@ def afficher_scores(scores):
 
 def creer_text_monstre(monstre):
 	return f"{monstre['nom']} - HP: {monstre['pv']}"
+
+
+#	
+#	afficher_choix
+#		1. sauvegarder partie
+#		2. continuer
+#		3. quitter
+#		si choix 1
+#			sauvegarder_partie
+#		si sinon choix 2
+#			continuer
+#		si sinon choix 3
+#			quitter
