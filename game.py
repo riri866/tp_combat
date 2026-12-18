@@ -151,28 +151,39 @@ def lancer_combat_a_mort(db, joueur, equipe):
 			joueur.actual_wave += 1
 	return joueur.actual_wave
 
+# vague_gagnée
+#	le TITAN est mort
+
 # drop après avoir gagnée la vague
 
-# gestion drop
-#	si drop
+# gestion_drop
+#	si vague_gagnée
 #		calculer_drop
 #		generer_objet
 #		recuperer_perso_equipable (pas d'items de ce type equipé)
 #		si perso invalide
-#			afficher message "un item est deja equipée"
+#			afficher message "un item de ce type est deja equipée"
 #		sinon
 #			equiper item
 #	
 #	calculer_drop
-#		augmente avec le nombre de vagues gagnées max 80%
+#		chance_drop
+#		rareté_item
+#
+#	chance_drop
+#		augmente la chance de drop à chaque vague gagnée
+#
+#	rareté_item
+#		augmente la rareté de l'item à chaque vague gagnée
+#
 #
 #	generer_objet
 #		choix aléatoire item:
 #			arme att +10
 #			casque defense +2
 #			plastron defense +10
-#			jambière +5
-#			bottes +2
+#			jambière defense +5
+#			bottes defense +2
 #
 #	recuperer_perso_equipable
 #		pour chaque perso de l'équipe
@@ -183,6 +194,21 @@ def lancer_combat_a_mort(db, joueur, equipe):
 #	peut_equiper
 #		perso en vie
 #		perso n'a pas d'item de ce type equipé
+
+
+
+# sauvergarde_partie (3 max)
+#	si vague_gagné
+#		mettre_pause (menu pause)
+# 	
+# 	mettre_pause
+# 		après chaque vague gagnée afficher_choix
+#	
+#	afficher_choix
+#		1. sauvegarder partie
+#		2. continuer
+#		3. quitter
+
 
 def enregistrer_score(db, score):
 	db.scores.insert_one(score)
