@@ -95,6 +95,10 @@ def est_equipe_en_vie(equipe):
 def selectionner_monstre_aleatoire(monstres):
 	return random.choice(monstres)
 
+# choisir deux TITAN aleatoir a partir de la 10 ème vague
+#	selctionner_deux_TITAN_aléatoire
+#		random*2
+
 def recuperer_membres_en_vie(equipe):
 	membres_en_vie = []
 	for membre in equipe:
@@ -109,6 +113,22 @@ def equipe_attaque_monstre(membres_en_vie, monstre):
 			evenements.append({"message": infliger_degats(membre, monstre),
 			                  "team": copy_team(membres_en_vie), "monster": copy_entity(monstre)})
 	return evenements
+
+# choisir qu'elle TITAN les dieux vont ciblée
+#	choisir_cible
+#		si choix_cible valide
+#			return true
+#		sinon
+# 			return false
+
+# choix_cible
+#	recuperer liste
+#	regarder team_TITAN
+#	si dans team_TITAN
+#		TITAN hp <= 0
+#		return false
+#	sinon
+#		DIEUX attaque TITAN
 
 def choose_target_in_team(equipe):
 	return random.choice(equipe)
