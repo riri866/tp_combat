@@ -16,4 +16,4 @@ MENU = [
 	"Quitter"
 ]
 
-# ajouter charger_sauvegarde de sauvergarde_partie
+# ajouter charger_sauvegarde de sauvergarde_partie au menu

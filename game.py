@@ -93,7 +93,6 @@ def est_equipe_en_vie(equipe):
 
 
 def selectionner_monstre_aleatoire(monstres):
-	import random
 	return random.choice(monstres)
 
 def recuperer_membres_en_vie(equipe):
@@ -153,9 +152,7 @@ def lancer_combat_a_mort(db, joueur, equipe):
 
 # sauvergarde_partie (3 max)
 #	si victoire
-#		mettre_pause (menu pause)
-# 	menu_pause
-# 		après chaque vague gagnée afficher_choix
+#		afficher_choix (interface)
 
 # charger_sauvegarde
 #	si joueur choisie charger_sauvgarde
@@ -165,51 +162,67 @@ def lancer_combat_a_mort(db, joueur, equipe):
 
 # gestion_drop
 #	si vitoire
-#		menu drop
 #		calculer_drop
 #		generer_objet
+#		demander a utilisateur sur qu'elle dieux il vaut equipée l'item
 #		recuperer_perso_equipable (pas d'items de ce type equipé)
-#		si perso invalide
-#			afficher message "un item de ce type est deja equipée"
+#		si recuperer_perso_equipable valide
+#			equiper_item
 #		sinon
-#			equiper item
-#	
+#			afficher message "un item de ce type est deja equipée"
+	
 #	calculer_drop
 #		chance_drop
 #		rareté_item
-#
+
 #	chance_drop
 #		augmente la chance de drop à chaque vague gagnée
 #
 #	rareté_item
-#		augmente la rareté de l'item à chaque vague gagnée
-#
-#
+#		augmente la rareté des drop d'item à chaque vague gagnée
+
+
 #	generer_objet
-#		choix aléatoire item:
-#			arme att +10
-#			casque defense +2
-#			plastron defense +10
-#			jambière defense +5
-#			bottes defense +2
-#
+#		choix aleatoire dans BDD items
+#		choix aleatoire dans BDD raretes	
+
 #	recuperer_perso_equipable
 #		pour chaque perso de l'équipe
 #			si peut_equiper
-#				ajouter à la liste
-#		return
-#	
+#				return true
+#			sinon
+#				return false
+	
+#	equiper_item
+#		est_en_vie
+#		peut_equiper
+
+#	est_en_vie
+#		si hp de est_equipe_en_vie > 0
+#			return true
+#		sinon
+#			return false
+
 #	peut_equiper
-#		perso en vie
-#		perso n'a pas d'item de ce type equipé
+#		si inventaire peros vide
+#			return true
+#		sinon
+#			return false
 
 #	difficulté_vague
-#		si toute les 10 vagues
+#		si nombre de vague >= 10
 #			augmenter_stats_TITAN
 #		sinon garder stats de la BDD
-#		
+		
 #	augmenter_stats_TITAN
-#	    augmenter attaque et defense de 10%
+#	    augmenter_attaque_10%
+# 		augmenter_defense_10%
+
+#	augmenter_attaque_10%
+# 		prendre la liste des TITAN et multiplier par 1.1 stat attaque et defense
+
+#	augmenter_defense_10%
+# 		prendre la liste des TITAN et multiplier par 1.1 stat attaque et defense
 
 def enregistrer_score(db, score):
 	db.scores.insert_one(score)
